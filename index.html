@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+        <style>
+            #image-box img{
+    width: 100%;
+    border-radius: 10px;
+    box-shadow: 0 0 15px black;
+}
+        </style>
+    </head>
+    <body>
+        <div class="card text-bg-dark">
+  <img src="https://th.bing.com/th/id/R.85b3314cd32bc6f3bd59f21e9dbec0d0?rik=hOz9nR4V7Ji0%2bQ&riu=http%3a%2f%2fcdn.wallpapersafari.com%2f10%2f68%2fgw6JbD.jpg&ehk=oOizLJnfdJFm4PjX5S2jNJRtchv0GE5c57%2bMvZGFNVk%3d&risl=&pid=ImgRaw&r=0" class="card-img" alt="...">
+  <div class="card-img-overlay d-flex justify-content-center align-items-center">
+    <h1 class="card-title"> Image Loader</h1>
+  </div>
+</div>
+    <!-- container -->
+    <div class="container text-center my-3">
+        <button class="btn btn-success px-4 py-2 my-3" onclick="fetchImage()"> Fetch Random Images </button>
+        <div class="my-3 d-flex justify-content-center align-items-center shadow-lg" id="image-box">
+        </div>
+    </div>
+    <!-- javascript -->
+    <script>
+        function fetchImage(){
+            let imageBox = document.getElementById("image-box");
+            imageBox.innerHTML = "<h5> Loading Image.... </h5>";
+            // randomImage API
+            let imageUrl = "https://picsum.photos/600/350?random=" + Math.random();
+
+            let img = document.createElement("img");
+            img.src = imageUrl;
+
+            img.onload = function(){
+                imageBox.innerHTML = "";
+                imageBox.appendChild(img);
+            }
+
+            image.onerror = function(){
+                alert("Error Occured while fetching image");
+            }
+        }
+    </script>
+    </body>
+</html>
